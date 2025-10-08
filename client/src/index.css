@@ -214,7 +214,33 @@
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply antialiased bg-background text-foreground;
+  }
+
+  /* Font classes for switcher */
+  .font-shadows,
+  .font-shadows * {
+    font-family: 'Shadows Into Light', cursive !important;
+  }
+
+  .font-inter,
+  .font-inter * {
+    font-family: 'Inter', sans-serif !important;
+  }
+
+  .font-poppins,
+  .font-poppins * {
+    font-family: 'Poppins', sans-serif !important;
+  }
+
+  .font-montserrat,
+  .font-montserrat * {
+    font-family: 'Montserrat', sans-serif !important;
+  }
+
+  .font-playfair,
+  .font-playfair * {
+    font-family: 'Playfair Display', serif !important;
   }
 }
 
