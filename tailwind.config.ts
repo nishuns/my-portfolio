@@ -86,7 +86,7 @@ export default {
         sans: ["var(--font-sans)"],
         serif: ["var(--font-serif)"],
         mono: ["var(--font-mono)"],
-        display: ["Pacifico", "cursive"],
+        display: ["Shadows Into Light", "cursive"],
         neon: ["Montserrat", "sans-serif"],
       },
       keyframes: {

@@ -79,7 +79,7 @@
   --font-sans: 'Inter', 'DM Sans', 'Poppins', sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
-  --font-display: 'Pacifico', 'Satisfy', 'Dancing Script', cursive;
+  --font-display: 'Shadows Into Light', cursive !important;
   --font-neon: 'Montserrat', 'Raleway', sans-serif;
   
   --radius: .5rem;
