@@ -228,9 +228,9 @@ export default function Home() {
 
         {/* Section Detail View - Split Screen */}
         {activeSection && activeSectionData && (
-          <div className="absolute inset-0 grid grid-cols-1 md:grid-cols-2 animate-in fade-in duration-700">
+          <div className="absolute inset-0 grid grid-cols-1 md:grid-cols-2">
             {/* Left - Section Summary Card */}
-            <div className="bg-background flex flex-col justify-center px-12 md:px-16 lg:px-20 relative">
+            <div className="bg-background flex flex-col justify-center px-12 md:px-16 lg:px-20 relative animate-in slide-in-from-left duration-700">
               <button
                 onClick={handleBack}
                 className="absolute top-8 left-8 flex items-center gap-2 text-foreground/70 hover:text-foreground transition-colors"
@@ -278,7 +278,7 @@ export default function Home() {
             </div>
 
             {/* Right - Section Content */}
-            <div className="bg-[#1a1f2e] overflow-y-auto">
+            <div className="bg-[#1a1f2e] overflow-y-auto animate-in slide-in-from-right duration-700">
               {renderSectionContent(activeSection)}
             </div>
           </div>
