@@ -35,10 +35,18 @@ Preferred communication style: Simple, everyday language.
 - **MouseTrail**: Interactive visual effect following cursor movement
 - **FontSwitcher**: User preference for typography customization
 
+**Dynamic Configuration System:**
+- **Fully JSON-driven portfolio**: All content (personal info, sections, projects, skills, experience) loaded from `client/src/portfolio-config.ts`
+- **Zero-code updates**: Users can edit portfolio-config.ts to change all content without touching component code
+- **Dynamic section rendering**: Sections array in config determines which components render and in what order
+- **Type-safe configuration**: TypeScript interfaces ensure data consistency between config and components
+- **Slide animations**: Sections slide in from opposite sides (700ms) and slide out on back navigation
+
 **State Management:**
 - React Query for server data fetching and caching
 - Local state with React hooks for UI interactions
 - LocalStorage for user preferences (font selection, theme)
+- Configuration loaded via TypeScript import with @/ alias resolution
 
 ### Backend Architecture
 
