@@ -1,12 +1,7 @@
 import { useEffect, useState } from "react";
 import { Github, Linkedin, Mail, Globe, ArrowLeft, Phone, MapPin, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import aboutImage from "@assets/stock_images/professional_contact_1d5a5595.jpg";
-import careerImage from "@assets/stock_images/career_office_profes_ebef5932.jpg";
-import achievementImage from "@assets/stock_images/achievement_trophy_s_458aad06.jpg";
-import skillImage from "@assets/stock_images/technology_coding_pr_27cb5448.jpg";
-import blogImage from "@assets/stock_images/blogging_writing_cre_13f47dae.jpg";
-import projectImage from "@assets/stock_images/projects_collaborati_74b9e3d8.jpg";
+import { useQuery } from "@tanstack/react-query";
 import FontSwitcher from "@/components/FontSwitcher";
 import MouseTrail from "@/components/MouseTrail";
 import Contact from "@/components/Contact";
@@ -14,19 +9,58 @@ import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 
-const sections = [
-  { id: "about", title: "About Me", bg: "bg-[#4B5D7B]", image: aboutImage },
-  { id: "career", title: "Careers", bg: "bg-[#D97642]", image: careerImage },
-  { id: "achievements", title: "Achievements", bg: "bg-[#8B7AB8]", image: achievementImage },
-  { id: "skills", title: "Skill", bg: "bg-[#7B68AB]", image: skillImage },
-  { id: "blogs", title: "Blogs", bg: "bg-[#5A8FA3]", image: blogImage },
-  { id: "projects", title: "Projects", bg: "bg-[#5B9BD5]", image: projectImage },
-];
+interface PortfolioConfig {
+  personal: {
+    name: string;
+    title: string;
+    tagline: string;
+    bio: string;
+    email: string;
+    phone: string;
+    location: string;
+    experience: string;
+    specialization: string;
+    detailedBio: string;
+    professionalFocus: string;
+  };
+  social: {
+    github: string;
+    linkedin: string;
+    email: string;
+    portfolio: string;
+  };
+  sections: Array<{
+    id: string;
+    title: string;
+    bg: string;
+    image: string;
+    type: string;
+  }>;
+  experience: any[];
+  skills: any[];
+  projects: any[];
+  achievements: any[];
+  blogs: any[];
+}
 
 export default function Home() {
   const [scrollY, setScrollY] = useState(0);
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [isExiting, setIsExiting] = useState(false);
+
+  const { data: config, isLoading } = useQuery<PortfolioConfig>({
+    queryKey: ['/portfolio-config.json'],
+  });
+
+  if (isLoading || !config) {
+    return (
+      <div className="flex items-center justify-center h-screen bg-background">
+        <div className="text-2xl">Loading...</div>
+      </div>
+    );
+  }
+
+  const sections = config.sections;
 
   const handleResumeClick = () => {
     console.log("View Resume clicked");
@@ -65,57 +99,85 @@ export default function Home() {
   const activeSectionData = sections.find(s => s.id === activeSection);
 
   const renderSectionContent = (sectionId: string) => {
-    switch (sectionId) {
+    const section = sections.find(s => s.id === sectionId);
+    if (!section) return null;
+
+    switch (section.type) {
       case 'about':
         return (
           <div className="p-12 text-white">
-            <h1 className="text-5xl md:text-6xl font-light mb-4">About Me</h1>
-            <p className="text-xl text-white/70 mb-12">Full Stack Developer</p>
+            <h1 className="text-5xl md:text-6xl font-light mb-4">{section.title}</h1>
+            <p className="text-xl text-white/70 mb-12">{config.personal.title}</p>
             
             <p className="text-lg text-white/80 mb-12 leading-relaxed max-w-3xl">
-              Hi! I'm Nischay Sharma, a passionate Full Stack Developer with 4+ years of experience building AI-powered learning ecosystems, immersive 3D experiences, and scalable web applications. I specialize in integrating cutting-edge AI technologies with modern web development to create innovative educational and enterprise solutions.
+              {config.personal.detailedBio}
             </p>
 
             <h2 className="text-3xl font-light mb-6">Contact Information</h2>
             <div className="space-y-4 mb-12">
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-white/70" />
-                <span className="text-white/80">+91 8698 86982</span>
+                <span className="text-white/80">{config.personal.phone}</span>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-white/70" />
-                <span className="text-white/80">sharmanischay13@gmail.com</span>
+                <span className="text-white/80">{config.personal.email}</span>
               </div>
               <div className="flex items-center gap-3">
                 <MapPin className="w-5 h-5 text-white/70" />
-                <span className="text-white/80">Noida, India</span>
+                <span className="text-white/80">{config.personal.location}</span>
               </div>
             </div>
 
             <h2 className="text-3xl font-light mb-6">Professional Focus</h2>
             <p className="text-lg text-white/80 leading-relaxed max-w-3xl">
-              Specializing in AI-integrated learning platforms, 3D web experiences, and scalable enterprise solutions.
+              {config.personal.professionalFocus}
             </p>
           </div>
         );
-      case 'career':
-        return <Experience />;
+      case 'experience':
+        return <Experience data={config.experience} />;
       case 'skills':
-        return <Skills />;
+        return <Skills data={config.skills} />;
       case 'projects':
-        return <Projects />;
+        return <Projects data={config.projects} />;
       case 'achievements':
         return (
           <div className="p-12">
-            <h2 className="text-4xl font-light mb-6 text-white">Achievements</h2>
-            <p className="text-white/70 text-lg">Coming soon...</p>
+            <h2 className="text-4xl font-light mb-6 text-white">{section.title}</h2>
+            {config.achievements.length > 0 ? (
+              <div className="space-y-6">
+                {config.achievements.map((achievement) => (
+                  <div key={achievement.id} className="border-l-4 border-white/30 pl-6">
+                    <h3 className="text-2xl font-light text-white mb-2">{achievement.title}</h3>
+                    <p className="text-white/70 mb-2">{achievement.year}</p>
+                    <p className="text-white/80">{achievement.description}</p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-white/70 text-lg">Coming soon...</p>
+            )}
           </div>
         );
       case 'blogs':
         return (
           <div className="p-12">
-            <h2 className="text-4xl font-light mb-6 text-white">Blogs</h2>
-            <p className="text-white/70 text-lg">Coming soon...</p>
+            <h2 className="text-4xl font-light mb-6 text-white">{section.title}</h2>
+            {config.blogs.length > 0 ? (
+              <div className="space-y-6">
+                {config.blogs.map((blog) => (
+                  <div key={blog.id} className="border-l-4 border-white/30 pl-6">
+                    <h3 className="text-2xl font-light text-white mb-2">{blog.title}</h3>
+                    <p className="text-white/70 mb-2">{blog.date}</p>
+                    <p className="text-white/80 mb-4">{blog.description}</p>
+                    <a href={blog.url} className="text-blue-400 hover:text-blue-300">Read More →</a>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-white/70 text-lg">Coming soon...</p>
+            )}
           </div>
         );
       default:
@@ -135,52 +197,57 @@ export default function Home() {
           <div className="flex flex-col justify-center items-start px-12 md:px-16 lg:px-24 bg-background overflow-hidden">
             <div className="max-w-xl">
               <h1 className="text-6xl md:text-7xl lg:text-8xl text-foreground mb-12 leading-relaxed">
-                Create.
-                <br />
-                Think.
-                <br />
-                Innovate.
+                {config.personal.tagline.split('. ').map((line, i) => (
+                  <span key={i}>
+                    {line}.
+                    {i < config.personal.tagline.split('. ').length - 1 && <br />}
+                  </span>
+                ))}
               </h1>
 
               <p className="text-sm md:text-base text-muted-foreground mb-8 leading-relaxed max-w-md">
-                Hi! I'm Nischay Sharma, a Full Stack Developer with 4+ years of
-                experience building AI-powered learning ecosystems, immersive 3D
-                experiences, and scalable web applications.
+                {config.personal.bio}
               </p>
 
               <div className="flex gap-4 mb-12">
-                <button
-                  onClick={() => handleSocialClick("GitHub")}
+                <a
+                  href={config.social.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover-elevate active-elevate-2 p-2 rounded-md"
                   data-testid="button-github"
                   aria-label="GitHub"
                 >
                   <Github className="w-5 h-5 text-foreground" />
-                </button>
-                <button
-                  onClick={() => handleSocialClick("LinkedIn")}
+                </a>
+                <a
+                  href={config.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover-elevate active-elevate-2 p-2 rounded-md"
                   data-testid="button-linkedin"
                   aria-label="LinkedIn"
                 >
                   <Linkedin className="w-5 h-5 text-foreground" />
-                </button>
-                <button
-                  onClick={() => handleSocialClick("Email")}
+                </a>
+                <a
+                  href={config.social.email}
                   className="hover-elevate active-elevate-2 p-2 rounded-md"
                   data-testid="button-email"
                   aria-label="Email"
                 >
                   <Mail className="w-5 h-5 text-foreground" />
-                </button>
-                <button
-                  onClick={() => handleSocialClick("Portfolio")}
+                </a>
+                <a
+                  href={config.social.portfolio}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover-elevate active-elevate-2 p-2 rounded-md"
                   data-testid="button-portfolio"
                   aria-label="Portfolio"
                 >
                   <Globe className="w-5 h-5 text-foreground" />
-                </button>
+                </a>
               </div>
 
               <Button
@@ -249,30 +316,30 @@ export default function Home() {
 
               <div className="max-w-md">
                 <h1 className="text-5xl md:text-6xl font-light text-foreground mb-4">
-                  {activeSectionData.title === "About Me" ? "About\nNischay" : activeSectionData.title}
+                  {activeSectionData.title === "About Me" ? `About\n${config.personal.name.split(' ')[0]}` : activeSectionData.title}
                 </h1>
-                <p className="text-lg text-muted-foreground mb-8">Full Stack Developer</p>
+                <p className="text-lg text-muted-foreground mb-8">{config.personal.title}</p>
 
                 <p className="text-sm text-muted-foreground mb-8 leading-relaxed">
-                  Specializing in AI-integrated learning platforms, 3D web experiences, and scalable enterprise solutions.
+                  {config.personal.professionalFocus}
                 </p>
 
                 <div className="space-y-4 mb-8 text-sm">
                   <div className="flex justify-between items-center pb-2 border-b border-border">
                     <span className="text-muted-foreground">Experience</span>
-                    <span className="text-foreground">4+ Years</span>
+                    <span className="text-foreground">{config.personal.experience}</span>
                   </div>
                   <div className="flex justify-between items-center pb-2 border-b border-border">
                     <span className="text-muted-foreground">Phone</span>
-                    <span className="text-foreground">+91 8698 86982</span>
+                    <span className="text-foreground">{config.personal.phone}</span>
                   </div>
                   <div className="flex justify-between items-center pb-2 border-b border-border">
                     <span className="text-muted-foreground">Specialization</span>
-                    <span className="text-foreground">AI + 3D Web</span>
+                    <span className="text-foreground">{config.personal.specialization}</span>
                   </div>
                   <div className="flex justify-between items-center pb-2 border-b border-border">
                     <span className="text-muted-foreground">Location</span>
-                    <span className="text-foreground">Noida, India</span>
+                    <span className="text-foreground">{config.personal.location}</span>
                   </div>
                 </div>
 
@@ -280,7 +347,7 @@ export default function Home() {
                   <Button variant="default" className="bg-foreground text-background hover:bg-foreground/90">
                     SHADOWS
                   </Button>
-                  <span className="text-sm text-muted-foreground">sharmanischay13@gmail.com</span>
+                  <span className="text-sm text-muted-foreground">{config.personal.email}</span>
                 </div>
               </div>
             </div>
