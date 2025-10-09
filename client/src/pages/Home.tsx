@@ -1,4 +1,5 @@
-import { Github, Linkedin, Mail, Globe } from "lucide-react";
+import { useState } from "react";
+import { Github, Linkedin, Mail, Globe, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import heroImage from "@assets/generated_images/Dark_atmospheric_workspace_photo_8909d7e7.png";
@@ -14,6 +15,8 @@ const sections = [
 ];
 
 export default function Home() {
+  const [currentIndex, setCurrentIndex] = useState(5); // Start with Projects
+
   const handleResumeClick = () => {
     console.log("View Resume clicked");
   };
@@ -21,6 +24,16 @@ export default function Home() {
   const handleSocialClick = (platform: string) => {
     console.log(`${platform} clicked`);
   };
+
+  const goToNext = () => {
+    setCurrentIndex((prev) => (prev + 1) % sections.length);
+  };
+
+  const goToPrev = () => {
+    setCurrentIndex((prev) => (prev - 1 + sections.length) % sections.length);
+  };
+
+  const currentSection = sections[currentIndex];
 
   return (
     <div className="fixed inset-0 grid grid-cols-1 md:grid-cols-2 overflow-hidden">
@@ -92,26 +105,55 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Right Column - Clickable Image Boxes */}
-      <div className="relative overflow-y-auto">
-        <div className="grid grid-cols-2 gap-0">
-          {sections.map((section) => (
-            <Link key={section.title} href={section.path}>
-              <div
-                className={`relative h-[50vh] ${section.bg} bg-cover bg-center cursor-pointer group overflow-hidden`}
-                style={{
-                  backgroundImage: `linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(${heroImage})`
-                }}
-                data-testid={`link-${section.title.toLowerCase().replace(/\s+/g, '-')}`}
-              >
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <h2 className="text-3xl md:text-4xl lg:text-5xl font-light text-white group-hover:scale-105 transition-transform duration-300">
-                    {section.title}
-                  </h2>
-                </div>
-                <div className={`absolute inset-0 ${section.bg} opacity-50 group-hover:opacity-60 transition-opacity duration-300`}></div>
-              </div>
-            </Link>
+      {/* Right Column - Full Height Section Carousel */}
+      <div className="relative h-full overflow-hidden">
+        <Link href={currentSection.path}>
+          <div
+            className={`absolute inset-0 ${currentSection.bg} bg-cover bg-center cursor-pointer group`}
+            style={{
+              backgroundImage: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(${heroImage})`
+            }}
+            data-testid={`section-${currentSection.title.toLowerCase().replace(/\s+/g, '-')}`}
+          >
+            <div className="absolute inset-0 flex items-center justify-center">
+              <h2 className="text-5xl md:text-6xl lg:text-7xl font-light text-white group-hover:scale-105 transition-transform duration-300">
+                {currentSection.title}
+              </h2>
+            </div>
+            <div className={`absolute inset-0 ${currentSection.bg} opacity-40 group-hover:opacity-50 transition-opacity duration-300`}></div>
+          </div>
+        </Link>
+
+        {/* Navigation Arrows */}
+        <button
+          onClick={goToPrev}
+          className="absolute left-4 top-1/2 -translate-y-1/2 p-3 bg-white/20 hover:bg-white/30 rounded-full text-white transition-colors z-10"
+          data-testid="button-prev"
+          aria-label="Previous section"
+        >
+          <ChevronLeft className="w-6 h-6" />
+        </button>
+        <button
+          onClick={goToNext}
+          className="absolute right-4 top-1/2 -translate-y-1/2 p-3 bg-white/20 hover:bg-white/30 rounded-full text-white transition-colors z-10"
+          data-testid="button-next"
+          aria-label="Next section"
+        >
+          <ChevronRight className="w-6 h-6" />
+        </button>
+
+        {/* Navigation Dots */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+          {sections.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentIndex(index)}
+              className={`w-2 h-2 rounded-full transition-all ${
+                index === currentIndex ? 'bg-white w-8' : 'bg-white/50'
+              }`}
+              data-testid={`dot-${index}`}
+              aria-label={`Go to section ${index + 1}`}
+            />
           ))}
         </div>
       </div>
