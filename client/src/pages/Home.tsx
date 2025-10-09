@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { Github, Linkedin, Mail, Globe, ArrowLeft, Phone, MapPin, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useQuery } from "@tanstack/react-query";
 import FontSwitcher from "@/components/FontSwitcher";
 import MouseTrail from "@/components/MouseTrail";
 import Contact from "@/components/Contact";
 import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
+import { portfolioConfig } from "@/portfolio-config";
 
 interface PortfolioConfig {
   personal: {
@@ -48,19 +48,20 @@ export default function Home() {
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [isExiting, setIsExiting] = useState(false);
 
-  const { data: config, isLoading } = useQuery<PortfolioConfig>({
-    queryKey: ['/portfolio-config.json'],
-  });
+  const config = portfolioConfig as PortfolioConfig;
 
-  if (isLoading || !config) {
-    return (
-      <div className="flex items-center justify-center h-screen bg-background">
-        <div className="text-2xl">Loading...</div>
-      </div>
-    );
-  }
+  useEffect(() => {
+    const rightColumn = document.getElementById('right-column');
+    
+    const handleScroll = () => {
+      if (rightColumn) {
+        setScrollY(rightColumn.scrollTop);
+      }
+    };
 
-  const sections = config.sections;
+    rightColumn?.addEventListener('scroll', handleScroll);
+    return () => rightColumn?.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const handleResumeClick = () => {
     console.log("View Resume clicked");
@@ -83,19 +84,7 @@ export default function Home() {
     }, 700); // Match animation duration
   };
 
-  useEffect(() => {
-    const rightColumn = document.getElementById('right-column');
-    
-    const handleScroll = () => {
-      if (rightColumn) {
-        setScrollY(rightColumn.scrollTop);
-      }
-    };
-
-    rightColumn?.addEventListener('scroll', handleScroll);
-    return () => rightColumn?.removeEventListener('scroll', handleScroll);
-  }, []);
-
+  const sections = config.sections;
   const activeSectionData = sections.find(s => s.id === activeSection);
 
   const renderSectionContent = (sectionId: string) => {
