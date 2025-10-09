@@ -19,7 +19,7 @@ export default function MouseTrail() {
         y: e.clientY,
       };
 
-      setTrail((prev) => [...prev, newTrail].slice(-12)); // Keep last 12 trails
+      setTrail((prev) => [...prev, newTrail].slice(-12));
     };
 
     window.addEventListener("mousemove", handleMouseMove);
@@ -43,32 +43,50 @@ export default function MouseTrail() {
     <div className="pointer-events-none fixed inset-0 z-50">
       {trail.map((point, index) => {
         const progress = (index + 1) / trail.length;
-        const size = 4 + progress * 8; // Size from 4px to 12px
-        const opacity = progress * 0.8; // Opacity from 0 to 0.8
+        const baseSize = 6 + progress * 10; // Size from 6px to 16px
+        const opacity = progress * 0.9;
         
-        // Gradient from blue to purple
-        const hue = 220 + (progress * 60); // 220 (blue) to 280 (purple)
+        // Bright white/blue glow effect
+        const isRecent = index >= trail.length - 3;
         
         return (
           <div
             key={point.id}
-            className="absolute rounded-full"
+            className="absolute"
             style={{
-              left: point.x - size / 2,
-              top: point.y - size / 2,
-              width: `${size}px`,
-              height: `${size}px`,
-              opacity: opacity,
-              background: `hsl(${hue}, 70%, 60%)`,
-              boxShadow: `
-                0 0 ${size * 1.5}px hsl(${hue}, 70%, 60%, 0.6),
-                0 0 ${size * 0.8}px hsl(${hue}, 70%, 70%, 0.8),
-                inset 0 0 ${size * 0.3}px hsl(${hue}, 70%, 80%, 0.5)
-              `,
-              transform: `scale(${progress})`,
-              transition: 'all 0.1s ease-out',
+              left: point.x - baseSize / 2,
+              top: point.y - baseSize / 2,
+              width: `${baseSize}px`,
+              height: `${baseSize}px`,
             }}
-          />
+          >
+            {/* Outer glow */}
+            <div
+              className="absolute inset-0 rounded-full"
+              style={{
+                background: isRecent 
+                  ? 'radial-gradient(circle, rgba(200, 220, 255, 0.8) 0%, rgba(150, 180, 255, 0.4) 40%, transparent 70%)'
+                  : 'radial-gradient(circle, rgba(180, 200, 240, 0.6) 0%, rgba(130, 160, 220, 0.3) 40%, transparent 70%)',
+                transform: `scale(${isRecent ? 2.5 : 2})`,
+                opacity: opacity * 0.7,
+                filter: 'blur(8px)',
+              }}
+            />
+            
+            {/* Core dot */}
+            <div
+              className="absolute inset-0 rounded-full"
+              style={{
+                background: isRecent
+                  ? 'radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(220, 235, 255, 0.9) 50%, rgba(180, 200, 240, 0.6) 100%)'
+                  : 'radial-gradient(circle, rgba(240, 245, 255, 0.9) 0%, rgba(200, 215, 240, 0.7) 50%, rgba(160, 180, 220, 0.4) 100%)',
+                opacity: opacity,
+                boxShadow: isRecent
+                  ? `0 0 ${baseSize * 3}px rgba(200, 220, 255, 0.8), 0 0 ${baseSize * 1.5}px rgba(255, 255, 255, 0.6)`
+                  : `0 0 ${baseSize * 2}px rgba(180, 200, 240, 0.6), 0 0 ${baseSize}px rgba(220, 230, 250, 0.4)`,
+              }}
+            />
+          </div>
         );
       })}
     </div>

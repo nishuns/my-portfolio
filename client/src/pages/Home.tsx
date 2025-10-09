@@ -201,36 +201,21 @@ export default function Home() {
             })}
           </div>
 
-          {/* Active Section - Slides in from right */}
+          {/* Active Section - Full Page */}
           {activeSection && activeSectionData && (
-            <div className="absolute inset-0 grid grid-cols-1 md:grid-cols-2 animate-in slide-in-from-right duration-700">
-              {/* Left - Minimized Section Preview */}
-              <div className={`relative ${activeSectionData.bg} overflow-hidden`}>
-                <div
-                  className="absolute inset-0 bg-cover bg-center"
-                  style={{
-                    backgroundImage: `linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(${activeSectionData.image})`,
-                  }}
-                />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <h2 className="text-4xl md:text-5xl font-light text-white">
-                    {activeSectionData.title}
-                  </h2>
-                </div>
-                
-                {/* Back Button */}
-                <button
-                  onClick={handleBack}
-                  className="absolute top-8 left-8 flex items-center gap-2 px-4 py-2 bg-white/20 hover:bg-white/30 rounded-md text-white transition-colors z-20"
-                  data-testid="button-back"
-                >
-                  <ArrowLeft className="w-5 h-5" />
-                  Back
-                </button>
-              </div>
+            <div className="absolute inset-0 left-0 right-0 md:left-[-50%] animate-in slide-in-from-right duration-700 bg-[#1a1f2e]">
+              {/* Back Button */}
+              <button
+                onClick={handleBack}
+                className="absolute top-8 left-8 flex items-center gap-2 px-4 py-2 bg-white/20 hover:bg-white/30 rounded-md text-white transition-colors z-20"
+                data-testid="button-back"
+              >
+                <ArrowLeft className="w-5 h-5" />
+                Back
+              </button>
 
-              {/* Right - Section Content */}
-              <div className="bg-[#1a1f2e] overflow-y-auto">
+              {/* Section Content - Full Width */}
+              <div className="h-full overflow-y-auto pt-20">
                 {renderSectionContent(activeSection)}
               </div>
             </div>
