@@ -97,38 +97,91 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#1a1f2e]/60 to-[#1a1f2e]/90" />
         
-        <div className="relative h-full overflow-y-auto">
-          <Tabs defaultValue="about" className="h-full">
+        <div className="relative h-full flex flex-col">
+          <Tabs defaultValue="about" className="h-full flex flex-col">
             <div className="sticky top-0 z-10 bg-[#1a1f2e]/95 backdrop-blur-sm border-b border-white/10">
-              <TabsList className="w-full justify-start gap-8 bg-transparent border-0 px-8 md:px-12 lg:px-16 pt-8">
+              <TabsList className="w-full justify-start gap-6 bg-transparent border-0 px-8 md:px-12 lg:px-16 pt-8 flex-wrap">
                 <TabsTrigger 
                   value="about" 
-                  className="text-white/60 data-[state=active]:text-white data-[state=active]:border-b-2 data-[state=active]:border-white rounded-none bg-transparent text-2xl md:text-3xl lg:text-4xl font-light pb-4"
+                  className="text-white/60 data-[state=active]:text-white data-[state=active]:border-b-2 data-[state=active]:border-white rounded-none bg-transparent text-xl md:text-2xl lg:text-3xl font-light pb-4"
                   data-testid="tab-about"
                 >
                   About Me
                 </TabsTrigger>
                 <TabsTrigger 
                   value="career" 
-                  className="text-white/60 data-[state=active]:text-white data-[state=active]:border-b-2 data-[state=active]:border-white rounded-none bg-transparent text-2xl md:text-3xl lg:text-4xl font-light pb-4"
+                  className="text-white/60 data-[state=active]:text-white data-[state=active]:border-b-2 data-[state=active]:border-white rounded-none bg-transparent text-xl md:text-2xl lg:text-3xl font-light pb-4"
                   data-testid="tab-career"
                 >
-                  Career
+                  Careers
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="achievements" 
+                  className="text-white/60 data-[state=active]:text-white data-[state=active]:border-b-2 data-[state=active]:border-white rounded-none bg-transparent text-xl md:text-2xl lg:text-3xl font-light pb-4"
+                  data-testid="tab-achievements"
+                >
+                  Achievements
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="skills" 
+                  className="text-white/60 data-[state=active]:text-white data-[state=active]:border-b-2 data-[state=active]:border-white rounded-none bg-transparent text-xl md:text-2xl lg:text-3xl font-light pb-4"
+                  data-testid="tab-skills"
+                >
+                  Skill
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="blogs" 
+                  className="text-white/60 data-[state=active]:text-white data-[state=active]:border-b-2 data-[state=active]:border-white rounded-none bg-transparent text-xl md:text-2xl lg:text-3xl font-light pb-4"
+                  data-testid="tab-blogs"
+                >
+                  Blogs
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="projects" 
+                  className="text-white/60 data-[state=active]:text-white data-[state=active]:border-b-2 data-[state=active]:border-white rounded-none bg-transparent text-xl md:text-2xl lg:text-3xl font-light pb-4"
+                  data-testid="tab-projects"
+                >
+                  Projects
                 </TabsTrigger>
               </TabsList>
             </div>
 
-            <TabsContent value="about" className="px-8 md:px-12 lg:px-16 py-8 mt-0">
+            <TabsContent value="about" className="flex-1 overflow-y-auto px-8 md:px-12 lg:px-16 py-8 mt-0">
               <div className="text-white">
-                <Projects />
-                <Skills />
+                <h2 className="text-4xl font-light mb-6">About Me</h2>
                 <Contact />
               </div>
             </TabsContent>
 
-            <TabsContent value="career" className="px-8 md:px-12 lg:px-16 py-8 mt-0">
+            <TabsContent value="career" className="flex-1 overflow-y-auto px-8 md:px-12 lg:px-16 py-8 mt-0">
               <div className="text-white">
                 <Experience />
+              </div>
+            </TabsContent>
+
+            <TabsContent value="achievements" className="flex-1 overflow-y-auto px-8 md:px-12 lg:px-16 py-8 mt-0">
+              <div className="text-white">
+                <h2 className="text-4xl font-light mb-6">Achievements</h2>
+                <p className="text-white/70 text-lg">Coming soon...</p>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="skills" className="flex-1 overflow-y-auto px-8 md:px-12 lg:px-16 py-8 mt-0">
+              <div className="text-white">
+                <Skills />
+              </div>
+            </TabsContent>
+
+            <TabsContent value="blogs" className="flex-1 overflow-y-auto px-8 md:px-12 lg:px-16 py-8 mt-0">
+              <div className="text-white">
+                <h2 className="text-4xl font-light mb-6">Blogs</h2>
+                <p className="text-white/70 text-lg">Coming soon...</p>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="projects" className="flex-1 overflow-y-auto px-8 md:px-12 lg:px-16 py-8 mt-0">
+              <div className="text-white">
+                <Projects />
               </div>
             </TabsContent>
           </Tabs>
