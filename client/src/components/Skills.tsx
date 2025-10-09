@@ -1,34 +1,15 @@
 import { Code2, Database, Palette, Wrench } from "lucide-react";
+import * as LucideIcons from "lucide-react";
 
-interface Skill {
+interface SkillGroup {
   category: string;
-  icon: React.ReactNode;
+  icon: string;
   skills: string[];
 }
 
-// TODO: Remove mock data
-const mockSkills: Skill[] = [
-  {
-    category: "Frontend",
-    icon: <Code2 className="w-10 h-10" />,
-    skills: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Three.js", "WebGL"],
-  },
-  {
-    category: "Backend",
-    icon: <Database className="w-10 h-10" />,
-    skills: ["Node.js", "Express", "Python", "Django", "PostgreSQL", "MongoDB"],
-  },
-  {
-    category: "Design",
-    icon: <Palette className="w-10 h-10" />,
-    skills: ["Figma", "UI/UX", "Responsive Design", "Animation", "Prototyping"],
-  },
-  {
-    category: "Tools & DevOps",
-    icon: <Wrench className="w-10 h-10" />,
-    skills: ["Git", "Docker", "AWS", "CI/CD", "Jest", "WebRTC"],
-  },
-];
+interface SkillsProps {
+  data: SkillGroup[];
+}
 
 const bgColors = [
   'bg-[#7B68AB]', // Purple
@@ -37,17 +18,22 @@ const bgColors = [
   'bg-[#4A9B6E]', // Green
 ];
 
-export default function Skills() {
+const getIcon = (iconName: string) => {
+  const Icon = (LucideIcons as any)[iconName];
+  return Icon ? <Icon className="w-10 h-10" /> : <Code2 className="w-10 h-10" />;
+};
+
+export default function Skills({ data }: SkillsProps) {
   return (
     <div className="space-y-0">
-      {mockSkills.map((skillGroup, index) => (
+      {data.map((skillGroup, index) => (
         <div
           key={skillGroup.category}
           className={`min-h-[50vh] p-12 flex flex-col justify-center ${bgColors[index % bgColors.length]}`}
           data-testid={`skill-${skillGroup.category.toLowerCase()}`}
         >
           <div className="flex items-center gap-4 mb-6 text-white/90">
-            {skillGroup.icon}
+            {getIcon(skillGroup.icon)}
             <h3 className="text-3xl md:text-4xl font-light">{skillGroup.category}</h3>
           </div>
           

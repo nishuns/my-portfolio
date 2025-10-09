@@ -9,33 +9,9 @@ interface Project {
   codeUrl?: string;
 }
 
-// TODO: Remove mock data
-const mockProjects: Project[] = [
-  {
-    id: 1,
-    title: "AI Learning Platform",
-    description: "Interactive learning ecosystem with adaptive AI-powered content delivery and real-time progress tracking.",
-    technologies: ["React", "Node.js", "TensorFlow", "MongoDB"],
-    demoUrl: "#",
-    codeUrl: "#",
-  },
-  {
-    id: 2,
-    title: "3D Product Visualizer",
-    description: "Immersive 3D product showcase with WebGL rendering and interactive customization features.",
-    technologies: ["Three.js", "React", "TypeScript", "WebGL"],
-    demoUrl: "#",
-    codeUrl: "#",
-  },
-  {
-    id: 3,
-    title: "Real-time Collaboration Tool",
-    description: "Seamless team collaboration platform with live editing, video conferencing, and project management.",
-    technologies: ["WebRTC", "Socket.io", "React", "Express"],
-    demoUrl: "#",
-    codeUrl: "#",
-  },
-];
+interface ProjectsProps {
+  data: Project[];
+}
 
 const bgColors = [
   'bg-[#2a2d35]', // Dark gray
@@ -43,7 +19,7 @@ const bgColors = [
   'bg-[#3D5A80]', // Navy
 ];
 
-export default function Projects() {
+export default function Projects({ data }: ProjectsProps) {
   const handleViewDemo = (projectId: number) => {
     console.log(`View demo for project ${projectId}`);
   };
@@ -54,7 +30,7 @@ export default function Projects() {
 
   return (
     <div className="space-y-0">
-      {mockProjects.map((project, index) => (
+      {data.map((project, index) => (
         <div
           key={project.id}
           className={`min-h-[60vh] p-12 flex flex-col justify-center ${bgColors[index % bgColors.length]}`}

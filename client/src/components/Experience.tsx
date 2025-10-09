@@ -8,42 +8,9 @@ interface Experience {
   responsibilities: string[];
 }
 
-// TODO: Remove mock data
-const mockExperiences: Experience[] = [
-  {
-    id: 1,
-    title: "Senior Full Stack Developer",
-    company: "Tech Innovations Inc.",
-    period: "2022 - Present",
-    responsibilities: [
-      "Led development of AI-powered learning platform serving 50K+ users",
-      "Architected microservices infrastructure reducing latency by 40%",
-      "Mentored team of 5 junior developers in modern web technologies",
-    ],
-  },
-  {
-    id: 2,
-    title: "Full Stack Developer",
-    company: "Digital Solutions Co.",
-    period: "2020 - 2022",
-    responsibilities: [
-      "Built real-time collaboration tools using WebRTC and Socket.io",
-      "Developed 3D product visualization using Three.js and WebGL",
-      "Optimized application performance improving load times by 60%",
-    ],
-  },
-  {
-    id: 3,
-    title: "Frontend Developer",
-    company: "Startup Ventures",
-    period: "2019 - 2020",
-    responsibilities: [
-      "Created responsive web applications using React and TypeScript",
-      "Implemented pixel-perfect UI components from Figma designs",
-      "Collaborated with UX team to enhance user experience",
-    ],
-  },
-];
+interface ExperienceProps {
+  data: Experience[];
+}
 
 const bgColors = [
   'bg-[#D97642]', // Orange
@@ -51,10 +18,10 @@ const bgColors = [
   'bg-[#D4A356]', // Yellow/Gold
 ];
 
-export default function Experience() {
+export default function Experience({ data }: ExperienceProps) {
   return (
     <div className="space-y-0">
-      {mockExperiences.map((exp, index) => (
+      {data.map((exp, index) => (
         <div
           key={exp.id}
           className={`min-h-[50vh] p-12 flex flex-col justify-center ${bgColors[index % bgColors.length]}`}
