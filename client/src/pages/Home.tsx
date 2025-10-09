@@ -1,8 +1,10 @@
+import { useEffect, useState } from "react";
 import { Github, Linkedin, Mail, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import heroImage from "@assets/generated_images/Dark_atmospheric_workspace_photo_8909d7e7.png";
 import FontSwitcher from "@/components/FontSwitcher";
+import MouseTrail from "@/components/MouseTrail";
 
 const sections = [
   { title: "About Me", path: "/about", bg: "bg-[#4B5D7B]" },
@@ -14,6 +16,8 @@ const sections = [
 ];
 
 export default function Home() {
+  const [scrollY, setScrollY] = useState(0);
+
   const handleResumeClick = () => {
     console.log("View Resume clicked");
   };
@@ -22,8 +26,23 @@ export default function Home() {
     console.log(`${platform} clicked`);
   };
 
+  useEffect(() => {
+    const rightColumn = document.getElementById('right-column');
+    
+    const handleScroll = () => {
+      if (rightColumn) {
+        setScrollY(rightColumn.scrollTop);
+      }
+    };
+
+    rightColumn?.addEventListener('scroll', handleScroll);
+    return () => rightColumn?.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
-    <div className="fixed inset-0 grid grid-cols-1 md:grid-cols-2 overflow-hidden">
+    <>
+      <MouseTrail />
+      <div className="fixed inset-0 grid grid-cols-1 md:grid-cols-2 overflow-hidden">
       {/* Left Column - Fixed Intro */}
       <div className="flex flex-col justify-center items-start px-12 md:px-16 lg:px-24 bg-background overflow-hidden">
         <div className="max-w-xl">
@@ -92,27 +111,39 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Right Column - Vertical Scroll Sections */}
-      <div className="h-full overflow-y-auto snap-y snap-mandatory">
-        {sections.map((section, index) => (
-          <Link key={section.title} href={section.path}>
-            <div
-              className={`h-screen w-full ${section.bg} bg-cover bg-center cursor-pointer group snap-start snap-always relative`}
-              style={{
-                backgroundImage: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(${heroImage})`
-              }}
-              data-testid={`section-${section.title.toLowerCase().replace(/\s+/g, '-')}`}
-            >
-              <div className="absolute inset-0 flex items-center justify-center">
-                <h2 className="text-5xl md:text-6xl lg:text-7xl font-light text-white group-hover:scale-105 transition-transform duration-300">
-                  {section.title}
-                </h2>
+      {/* Right Column - Vertical Scroll Sections with Parallax */}
+      <div id="right-column" className="h-full overflow-y-auto snap-y snap-mandatory">
+        {sections.map((section, index) => {
+          const sectionOffset = index * window.innerHeight;
+          const parallaxOffset = (scrollY - sectionOffset) * 0.5;
+          
+          return (
+            <Link key={section.title} href={section.path}>
+              <div
+                className={`h-screen w-full ${section.bg} cursor-pointer group snap-start snap-always relative overflow-hidden`}
+                data-testid={`section-${section.title.toLowerCase().replace(/\s+/g, '-')}`}
+              >
+                {/* Parallax Background */}
+                <div
+                  className="absolute inset-0 w-full h-[120%] bg-cover bg-center"
+                  style={{
+                    backgroundImage: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(${heroImage})`,
+                    transform: `translateY(${parallaxOffset}px)`,
+                  }}
+                />
+                
+                <div className="absolute inset-0 flex items-center justify-center z-10">
+                  <h2 className="text-5xl md:text-6xl lg:text-7xl font-light text-white group-hover:scale-105 transition-transform duration-300">
+                    {section.title}
+                  </h2>
+                </div>
+                <div className={`absolute inset-0 ${section.bg} opacity-40 group-hover:opacity-50 transition-opacity duration-300 z-0`}></div>
               </div>
-              <div className={`absolute inset-0 ${section.bg} opacity-40 group-hover:opacity-50 transition-opacity duration-300`}></div>
-            </div>
-          </Link>
-        ))}
+            </Link>
+          );
+        })}
       </div>
     </div>
+    </>
   );
 }
