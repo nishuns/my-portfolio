@@ -21,7 +21,7 @@ export default function Home() {
   return (
     <div className="fixed inset-0 grid grid-cols-1 md:grid-cols-2 overflow-hidden">
       {/* Left Column - Fixed Intro */}
-      <div className="flex flex-col justify-center items-start px-12 md:px-16 lg:px-24 bg-background">
+      <div className="flex flex-col justify-center items-start px-12 md:px-16 lg:px-24 bg-background overflow-hidden">
         <div className="max-w-xl">
           <h1 className="text-6xl md:text-7xl lg:text-8xl text-foreground mb-12 leading-relaxed">
             Create.

@@ -10,57 +10,52 @@ interface Skill {
 const mockSkills: Skill[] = [
   {
     category: "Frontend",
-    icon: <Code2 className="w-8 h-8" />,
+    icon: <Code2 className="w-10 h-10" />,
     skills: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Three.js", "WebGL"],
   },
   {
     category: "Backend",
-    icon: <Database className="w-8 h-8" />,
+    icon: <Database className="w-10 h-10" />,
     skills: ["Node.js", "Express", "Python", "Django", "PostgreSQL", "MongoDB"],
   },
   {
     category: "Design",
-    icon: <Palette className="w-8 h-8" />,
+    icon: <Palette className="w-10 h-10" />,
     skills: ["Figma", "UI/UX", "Responsive Design", "Animation", "Prototyping"],
   },
   {
     category: "Tools & DevOps",
-    icon: <Wrench className="w-8 h-8" />,
+    icon: <Wrench className="w-10 h-10" />,
     skills: ["Git", "Docker", "AWS", "CI/CD", "Jest", "WebRTC"],
   },
 ];
 
+const bgColors = [
+  'bg-[#7B68AB]', // Purple
+  'bg-[#2E7D8F]', // Teal
+  'bg-[#C74E84]', // Pink
+  'bg-[#4A9B6E]', // Green
+];
+
 export default function Skills() {
   return (
-    <div className="space-y-8">
-      <h2 className="text-4xl font-light mb-8">Skills</h2>
-      
+    <div className="space-y-0">
       {mockSkills.map((skillGroup, index) => (
         <div
           key={skillGroup.category}
-          className={`p-8 ${
-            index % 4 === 0 
-              ? 'bg-blue-500/10' 
-              : index % 4 === 1 
-              ? 'bg-purple-500/10' 
-              : index % 4 === 2 
-              ? 'bg-pink-500/10' 
-              : 'bg-green-500/10'
-          }`}
+          className={`min-h-[50vh] p-12 flex flex-col justify-center ${bgColors[index % bgColors.length]}`}
           data-testid={`skill-${skillGroup.category.toLowerCase()}`}
         >
-          <div className="flex items-center gap-4 mb-4">
-            <div className="text-white/80">
-              {skillGroup.icon}
-            </div>
-            <h3 className="text-2xl font-semibold">{skillGroup.category}</h3>
+          <div className="flex items-center gap-4 mb-6 text-white/90">
+            {skillGroup.icon}
+            <h3 className="text-3xl md:text-4xl font-light">{skillGroup.category}</h3>
           </div>
           
-          <div className="flex flex-wrap gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {skillGroup.skills.map((skill) => (
               <span
                 key={skill}
-                className="text-white/70"
+                className="text-white/80 text-lg"
                 data-testid={`text-skill-${skill.toLowerCase().replace(/\s+/g, '-')}`}
               >
                 • {skill}

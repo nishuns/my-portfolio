@@ -45,48 +45,46 @@ const mockExperiences: Experience[] = [
   },
 ];
 
+const bgColors = [
+  'bg-[#D97642]', // Orange
+  'bg-[#4CA1A3]', // Cyan
+  'bg-[#D4A356]', // Yellow/Gold
+];
+
 export default function Experience() {
   return (
-    <div className="space-y-8">
-      <h2 className="text-4xl font-light mb-8">Career</h2>
-
+    <div className="space-y-0">
       {mockExperiences.map((exp, index) => (
         <div
           key={exp.id}
-          className={`p-8 ${
-            index % 3 === 0 
-              ? 'bg-orange-500/10' 
-              : index % 3 === 1 
-              ? 'bg-cyan-500/10' 
-              : 'bg-yellow-500/10'
-          }`}
+          className={`min-h-[50vh] p-12 flex flex-col justify-center ${bgColors[index % bgColors.length]}`}
           data-testid={`experience-${exp.id}`}
         >
-          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-3">
-            <h3 className="text-2xl font-semibold" data-testid={`text-title-${exp.id}`}>
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-4">
+            <h3 className="text-3xl md:text-4xl font-light text-white" data-testid={`text-title-${exp.id}`}>
               {exp.title}
             </h3>
-            <div className="flex items-center gap-2 text-white/60">
-              <Calendar className="w-4 h-4" />
+            <div className="flex items-center gap-2 text-white/70">
+              <Calendar className="w-5 h-5" />
               <span className="text-sm" data-testid={`text-period-${exp.id}`}>{exp.period}</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 mb-4 text-white/80">
-            <Building2 className="w-5 h-5" />
-            <span className="text-lg" data-testid={`text-company-${exp.id}`}>
+          <div className="flex items-center gap-3 mb-6 text-white/90">
+            <Building2 className="w-6 h-6" />
+            <span className="text-xl" data-testid={`text-company-${exp.id}`}>
               {exp.company}
             </span>
           </div>
 
-          <ul className="space-y-2">
+          <ul className="space-y-3">
             {exp.responsibilities.map((resp, idx) => (
               <li
                 key={idx}
-                className="text-white/70 flex items-start gap-3"
+                className="text-white/80 flex items-start gap-3 text-lg"
                 data-testid={`text-responsibility-${exp.id}-${idx}`}
               >
-                <span className="text-white/90 mt-1">•</span>
+                <span className="text-white mt-1">•</span>
                 <span>{resp}</span>
               </li>
             ))}

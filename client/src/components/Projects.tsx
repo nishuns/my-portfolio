@@ -37,6 +37,12 @@ const mockProjects: Project[] = [
   },
 ];
 
+const bgColors = [
+  'bg-[#2a2d35]', // Dark gray
+  'bg-[#5B9BD5]', // Blue
+  'bg-[#3D5A80]', // Navy
+];
+
 export default function Projects() {
   const handleViewDemo = (projectId: number) => {
     console.log(`View demo for project ${projectId}`);
@@ -47,29 +53,23 @@ export default function Projects() {
   };
 
   return (
-    <div className="space-y-8">
-      <h2 className="text-4xl font-light mb-8">Projects</h2>
-      
+    <div className="space-y-0">
       {mockProjects.map((project, index) => (
         <div
           key={project.id}
-          className={`p-8 ${
-            index % 3 === 0 
-              ? 'bg-white/5' 
-              : index % 3 === 1 
-              ? 'bg-white/10' 
-              : 'bg-white/15'
-          }`}
+          className={`min-h-[60vh] p-12 flex flex-col justify-center ${bgColors[index % bgColors.length]}`}
           data-testid={`project-${project.id}`}
         >
-          <h3 className="text-2xl font-semibold mb-3">{project.title}</h3>
-          <p className="text-white/70 mb-4">{project.description}</p>
+          <div className="text-xs text-white/40 mb-4">0{index + 1}</div>
           
-          <div className="flex flex-wrap gap-2 mb-6">
+          <h3 className="text-4xl md:text-5xl font-light mb-6 text-white">{project.title}</h3>
+          <p className="text-white/70 mb-6 text-lg max-w-2xl">{project.description}</p>
+          
+          <div className="flex flex-wrap gap-3 mb-8">
             {project.technologies.map((tech) => (
               <span
                 key={tech}
-                className="px-3 py-1 bg-white/20 text-white/90 text-sm rounded-md"
+                className="px-4 py-2 bg-white/20 text-white text-sm rounded-md"
                 data-testid={`badge-tech-${tech.toLowerCase()}`}
               >
                 {tech}
@@ -77,11 +77,11 @@ export default function Projects() {
             ))}
           </div>
 
-          <div className="flex gap-3">
+          <div className="flex gap-4">
             {project.demoUrl && (
               <button
                 onClick={() => handleViewDemo(project.id)}
-                className="flex items-center gap-2 px-4 py-2 bg-white/20 hover:bg-white/30 transition-colors rounded-md"
+                className="flex items-center gap-2 px-6 py-3 bg-white/20 hover:bg-white/30 transition-colors rounded-md text-white"
                 data-testid={`button-demo-${project.id}`}
               >
                 <ExternalLink className="w-4 h-4" />
@@ -91,7 +91,7 @@ export default function Projects() {
             {project.codeUrl && (
               <button
                 onClick={() => handleViewCode(project.id)}
-                className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 transition-colors rounded-md"
+                className="flex items-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 transition-colors rounded-md text-white"
                 data-testid={`button-code-${project.id}`}
               >
                 <Github className="w-4 h-4" />
