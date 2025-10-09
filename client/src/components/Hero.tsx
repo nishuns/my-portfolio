@@ -21,11 +21,11 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative h-screen grid md:grid-cols-2">
-      {/* Left Panel - White Background */}
-      <div className="flex flex-col justify-center items-start px-8 md:px-16 lg:px-24 py-16 bg-background">
+    <section className="fixed inset-0 grid grid-cols-1 md:grid-cols-2 overflow-hidden">
+      {/* Left Panel - White Background - Fixed */}
+      <div className="flex flex-col justify-center items-start px-12 md:px-16 lg:px-24 bg-background overflow-hidden">
         <div className="max-w-xl">
-          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl text-foreground mb-8 leading-tight">
+          <h1 className="text-6xl md:text-7xl lg:text-8xl text-foreground mb-12 leading-relaxed">
             Create.
             <br />
             Think.
@@ -33,8 +33,8 @@ export default function Hero() {
             Innovate.
           </h1>
 
-          <p className="text-base md:text-lg text-muted-foreground mb-8 leading-relaxed">
-            Hi! I'm <span className="font-semibold text-foreground">Nischay Sharma</span>, a Full Stack Developer with 4+ years of
+          <p className="text-sm md:text-base text-muted-foreground mb-8 leading-relaxed max-w-md">
+            Hi! I'm Nischay Sharma, a Full Stack Developer with 4+ years of
             experience building AI-powered learning ecosystems, immersive 3D
             experiences, and scalable web applications.
           </p>
@@ -46,7 +46,7 @@ export default function Hero() {
               data-testid="button-github"
               aria-label="GitHub"
             >
-              <Github className="w-6 h-6 text-foreground" />
+              <Github className="w-5 h-5 text-foreground" />
             </button>
             <button
               onClick={() => handleSocialClick("LinkedIn")}
@@ -54,7 +54,7 @@ export default function Hero() {
               data-testid="button-linkedin"
               aria-label="LinkedIn"
             >
-              <Linkedin className="w-6 h-6 text-foreground" />
+              <Linkedin className="w-5 h-5 text-foreground" />
             </button>
             <button
               onClick={() => handleSocialClick("Email")}
@@ -62,7 +62,7 @@ export default function Hero() {
               data-testid="button-email"
               aria-label="Email"
             >
-              <Mail className="w-6 h-6 text-foreground" />
+              <Mail className="w-5 h-5 text-foreground" />
             </button>
             <button
               onClick={() => handleSocialClick("Portfolio")}
@@ -70,28 +70,27 @@ export default function Hero() {
               data-testid="button-portfolio"
               aria-label="Portfolio"
             >
-              <Globe className="w-6 h-6 text-foreground" />
+              <Globe className="w-5 h-5 text-foreground" />
             </button>
           </div>
 
           <div className="relative inline-block">
             <Button
               variant="outline"
-              size="lg"
               onClick={handleResumeClick}
               className="shadow-lg"
               data-testid="button-view-resume"
             >
               View Resume
             </Button>
-            <span className="absolute -bottom-8 left-0 text-sm text-muted-foreground">
+            <span className="absolute -bottom-8 left-0 text-xs text-muted-foreground">
               Shadows
             </span>
           </div>
         </div>
       </div>
 
-      {/* Right Panel - Dark Atmospheric Image */}
+      {/* Right Panel - Dark Atmospheric Image - Fixed */}
       <div className="relative bg-[#1a1f2e] overflow-hidden">
         <img
           src={heroImage}
@@ -100,8 +99,8 @@ export default function Hero() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#1a1f2e]/80" />
         
-        <div className="absolute top-8 right-8 md:top-16 md:right-16">
-          <h2 className="font-neon text-3xl md:text-5xl lg:text-6xl font-extrabold text-white/30 tracking-wider leading-tight">
+        <div className="absolute top-12 right-12 md:top-16 md:right-16">
+          <h2 className="font-neon text-4xl md:text-5xl lg:text-7xl font-extrabold text-white/20 tracking-widest leading-tight">
             THINK
             <br />
             INNOVATE
@@ -110,8 +109,8 @@ export default function Hero() {
           </h2>
         </div>
 
-        <div className="absolute bottom-32 right-8 md:bottom-40 md:right-16">
-          <h3 className="font-sans text-4xl md:text-6xl font-light text-white">
+        <div className="absolute bottom-32 right-12 md:bottom-40 md:right-16">
+          <h3 className="text-4xl md:text-5xl lg:text-6xl font-light text-white">
             About Me
           </h3>
         </div>
@@ -122,8 +121,8 @@ export default function Hero() {
           data-testid="button-scroll-down"
           aria-label="Scroll down"
         >
-          <span className="text-white text-sm tracking-widest">SCROLL DOWN</span>
-          <ChevronDown className="w-6 h-6 text-white animate-bounce" />
+          <span className="text-white text-xs tracking-widest">SCROLL DOWN</span>
+          <ChevronDown className="w-5 h-5 text-white animate-bounce" />
         </button>
       </div>
     </section>
