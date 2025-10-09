@@ -19,7 +19,7 @@ export default function MouseTrail() {
         y: e.clientY,
       };
 
-      setTrail((prev) => [...prev, newTrail].slice(-15)); // Keep last 15 trails
+      setTrail((prev) => [...prev, newTrail].slice(-12)); // Keep last 12 trails
     };
 
     window.addEventListener("mousemove", handleMouseMove);
@@ -33,7 +33,7 @@ export default function MouseTrail() {
     if (trail.length > 0) {
       const timer = setTimeout(() => {
         setTrail((prev) => prev.slice(1));
-      }, 100);
+      }, 50);
 
       return () => clearTimeout(timer);
     }
@@ -41,19 +41,36 @@ export default function MouseTrail() {
 
   return (
     <div className="pointer-events-none fixed inset-0 z-50">
-      {trail.map((point, index) => (
-        <div
-          key={point.id}
-          className="absolute w-3 h-3 rounded-full bg-primary/40 animate-ping"
-          style={{
-            left: point.x - 6,
-            top: point.y - 6,
-            opacity: (index + 1) / trail.length,
-            transform: `scale(${(index + 1) / trail.length})`,
-            animation: `ping 0.5s cubic-bezier(0, 0, 0.2, 1) ${index * 0.05}s`,
-          }}
-        />
-      ))}
+      {trail.map((point, index) => {
+        const progress = (index + 1) / trail.length;
+        const size = 4 + progress * 8; // Size from 4px to 12px
+        const opacity = progress * 0.8; // Opacity from 0 to 0.8
+        
+        // Gradient from blue to purple
+        const hue = 220 + (progress * 60); // 220 (blue) to 280 (purple)
+        
+        return (
+          <div
+            key={point.id}
+            className="absolute rounded-full"
+            style={{
+              left: point.x - size / 2,
+              top: point.y - size / 2,
+              width: `${size}px`,
+              height: `${size}px`,
+              opacity: opacity,
+              background: `hsl(${hue}, 70%, 60%)`,
+              boxShadow: `
+                0 0 ${size * 1.5}px hsl(${hue}, 70%, 60%, 0.6),
+                0 0 ${size * 0.8}px hsl(${hue}, 70%, 70%, 0.8),
+                inset 0 0 ${size * 0.3}px hsl(${hue}, 70%, 80%, 0.5)
+              `,
+              transform: `scale(${progress})`,
+              transition: 'all 0.1s ease-out',
+            }}
+          />
+        );
+      })}
     </div>
   );
 }
