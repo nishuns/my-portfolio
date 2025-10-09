@@ -1,13 +1,17 @@
-import { useState } from "react";
 import { Github, Linkedin, Mail, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import Projects from "@/components/Projects";
-import Skills from "@/components/Skills";
-import Experience from "@/components/Experience";
-import Contact from "@/components/Contact";
+import { Link } from "wouter";
 import heroImage from "@assets/generated_images/Dark_atmospheric_workspace_photo_8909d7e7.png";
 import FontSwitcher from "@/components/FontSwitcher";
+
+const sections = [
+  { title: "About Me", path: "/about", bg: "bg-[#4B5D7B]" },
+  { title: "Careers", path: "/career", bg: "bg-[#D97642]" },
+  { title: "Achievements", path: "/achievements", bg: "bg-[#8B7AB8]" },
+  { title: "Skill", path: "/skills", bg: "bg-[#7B68AB]" },
+  { title: "Blogs", path: "/blogs", bg: "bg-[#5A8FA3]" },
+  { title: "Projects", path: "/projects", bg: "bg-[#5B9BD5]" },
+];
 
 export default function Home() {
   const handleResumeClick = () => {
@@ -88,103 +92,27 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Right Column - Scrollable Tabs */}
-      <div className="relative bg-[#1a1f2e] overflow-hidden">
-        <img
-          src={heroImage}
-          alt="Atmospheric workspace"
-          className="absolute inset-0 w-full h-full object-cover opacity-40"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1a1f2e]/60 to-[#1a1f2e]/90" />
-        
-        <div className="relative h-full flex flex-col">
-          <Tabs defaultValue="about" className="h-full flex flex-col">
-            <div className="sticky top-0 z-10 bg-[#1a1f2e]/95 backdrop-blur-sm border-b border-white/10">
-              <TabsList className="w-full justify-start gap-6 bg-transparent border-0 px-8 md:px-12 lg:px-16 pt-8 flex-wrap">
-                <TabsTrigger 
-                  value="about" 
-                  className="text-white/60 data-[state=active]:text-white data-[state=active]:border-b-2 data-[state=active]:border-white rounded-none bg-transparent text-xl md:text-2xl lg:text-3xl font-light pb-4"
-                  data-testid="tab-about"
-                >
-                  About Me
-                </TabsTrigger>
-                <TabsTrigger 
-                  value="career" 
-                  className="text-white/60 data-[state=active]:text-white data-[state=active]:border-b-2 data-[state=active]:border-white rounded-none bg-transparent text-xl md:text-2xl lg:text-3xl font-light pb-4"
-                  data-testid="tab-career"
-                >
-                  Careers
-                </TabsTrigger>
-                <TabsTrigger 
-                  value="achievements" 
-                  className="text-white/60 data-[state=active]:text-white data-[state=active]:border-b-2 data-[state=active]:border-white rounded-none bg-transparent text-xl md:text-2xl lg:text-3xl font-light pb-4"
-                  data-testid="tab-achievements"
-                >
-                  Achievements
-                </TabsTrigger>
-                <TabsTrigger 
-                  value="skills" 
-                  className="text-white/60 data-[state=active]:text-white data-[state=active]:border-b-2 data-[state=active]:border-white rounded-none bg-transparent text-xl md:text-2xl lg:text-3xl font-light pb-4"
-                  data-testid="tab-skills"
-                >
-                  Skill
-                </TabsTrigger>
-                <TabsTrigger 
-                  value="blogs" 
-                  className="text-white/60 data-[state=active]:text-white data-[state=active]:border-b-2 data-[state=active]:border-white rounded-none bg-transparent text-xl md:text-2xl lg:text-3xl font-light pb-4"
-                  data-testid="tab-blogs"
-                >
-                  Blogs
-                </TabsTrigger>
-                <TabsTrigger 
-                  value="projects" 
-                  className="text-white/60 data-[state=active]:text-white data-[state=active]:border-b-2 data-[state=active]:border-white rounded-none bg-transparent text-xl md:text-2xl lg:text-3xl font-light pb-4"
-                  data-testid="tab-projects"
-                >
-                  Projects
-                </TabsTrigger>
-              </TabsList>
-            </div>
-
-            <TabsContent value="about" className="flex-1 overflow-y-auto px-8 md:px-12 lg:px-16 py-8 mt-0">
-              <div className="text-white">
-                <h2 className="text-4xl font-light mb-6">About Me</h2>
-                <Contact />
+      {/* Right Column - Clickable Image Boxes */}
+      <div className="relative overflow-y-auto">
+        <div className="grid grid-cols-2 gap-0">
+          {sections.map((section) => (
+            <Link key={section.title} href={section.path}>
+              <div
+                className={`relative h-[50vh] ${section.bg} bg-cover bg-center cursor-pointer group overflow-hidden`}
+                style={{
+                  backgroundImage: `linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(${heroImage})`
+                }}
+                data-testid={`link-${section.title.toLowerCase().replace(/\s+/g, '-')}`}
+              >
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <h2 className="text-3xl md:text-4xl lg:text-5xl font-light text-white group-hover:scale-105 transition-transform duration-300">
+                    {section.title}
+                  </h2>
+                </div>
+                <div className={`absolute inset-0 ${section.bg} opacity-50 group-hover:opacity-60 transition-opacity duration-300`}></div>
               </div>
-            </TabsContent>
-
-            <TabsContent value="career" className="flex-1 overflow-y-auto px-8 md:px-12 lg:px-16 py-8 mt-0">
-              <div className="text-white">
-                <Experience />
-              </div>
-            </TabsContent>
-
-            <TabsContent value="achievements" className="flex-1 overflow-y-auto px-8 md:px-12 lg:px-16 py-8 mt-0">
-              <div className="text-white">
-                <h2 className="text-4xl font-light mb-6">Achievements</h2>
-                <p className="text-white/70 text-lg">Coming soon...</p>
-              </div>
-            </TabsContent>
-
-            <TabsContent value="skills" className="flex-1 overflow-y-auto px-8 md:px-12 lg:px-16 py-8 mt-0">
-              <div className="text-white">
-                <Skills />
-              </div>
-            </TabsContent>
-
-            <TabsContent value="blogs" className="flex-1 overflow-y-auto px-8 md:px-12 lg:px-16 py-8 mt-0">
-              <div className="text-white">
-                <h2 className="text-4xl font-light mb-6">Blogs</h2>
-                <p className="text-white/70 text-lg">Coming soon...</p>
-              </div>
-            </TabsContent>
-
-            <TabsContent value="projects" className="flex-1 overflow-y-auto px-8 md:px-12 lg:px-16 py-8 mt-0">
-              <div className="text-white">
-                <Projects />
-              </div>
-            </TabsContent>
-          </Tabs>
+            </Link>
+          ))}
         </div>
       </div>
     </div>
