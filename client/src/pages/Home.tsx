@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Github, Linkedin, Mail, Globe, ArrowLeft } from "lucide-react";
+import { Github, Linkedin, Mail, Globe, ArrowLeft, Phone, MapPin, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import aboutImage from "@assets/stock_images/professional_contact_1d5a5595.jpg";
 import careerImage from "@assets/stock_images/career_office_profes_ebef5932.jpg";
@@ -61,7 +61,37 @@ export default function Home() {
   const renderSectionContent = (sectionId: string) => {
     switch (sectionId) {
       case 'about':
-        return <Contact />;
+        return (
+          <div className="p-12 text-white">
+            <h1 className="text-5xl md:text-6xl font-light mb-4">About Me</h1>
+            <p className="text-xl text-white/70 mb-12">Full Stack Developer</p>
+            
+            <p className="text-lg text-white/80 mb-12 leading-relaxed max-w-3xl">
+              Hi! I'm Nischay Sharma, a passionate Full Stack Developer with 4+ years of experience building AI-powered learning ecosystems, immersive 3D experiences, and scalable web applications. I specialize in integrating cutting-edge AI technologies with modern web development to create innovative educational and enterprise solutions.
+            </p>
+
+            <h2 className="text-3xl font-light mb-6">Contact Information</h2>
+            <div className="space-y-4 mb-12">
+              <div className="flex items-center gap-3">
+                <Phone className="w-5 h-5 text-white/70" />
+                <span className="text-white/80">+91 8698 86982</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Mail className="w-5 h-5 text-white/70" />
+                <span className="text-white/80">sharmanischay13@gmail.com</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <MapPin className="w-5 h-5 text-white/70" />
+                <span className="text-white/80">Noida, India</span>
+              </div>
+            </div>
+
+            <h2 className="text-3xl font-light mb-6">Professional Focus</h2>
+            <p className="text-lg text-white/80 leading-relaxed max-w-3xl">
+              Specializing in AI-integrated learning platforms, 3D web experiences, and scalable enterprise solutions.
+            </p>
+          </div>
+        );
       case 'career':
         return <Experience />;
       case 'skills':
@@ -90,86 +120,81 @@ export default function Home() {
   return (
     <>
       <MouseTrail />
-      <div className="fixed inset-0 grid grid-cols-1 md:grid-cols-2 overflow-hidden">
-        {/* Left Column - Fixed Intro */}
-        <div className={`flex flex-col justify-center items-start px-12 md:px-16 lg:px-24 bg-background overflow-hidden transition-all duration-700 ${
-          activeSection ? 'opacity-0 -translate-x-full' : 'opacity-100 translate-x-0'
+      <div className="fixed inset-0">
+        {/* Main View - Intro + Scrollable Sections */}
+        <div className={`absolute inset-0 grid grid-cols-1 md:grid-cols-2 overflow-hidden transition-all duration-700 ${
+          activeSection ? 'opacity-0 pointer-events-none' : 'opacity-100'
         }`}>
-          <div className="max-w-xl">
-            <h1 className="text-6xl md:text-7xl lg:text-8xl text-foreground mb-12 leading-relaxed">
-              Create.
-              <br />
-              Think.
-              <br />
-              Innovate.
-            </h1>
+          {/* Left Column - Fixed Intro */}
+          <div className="flex flex-col justify-center items-start px-12 md:px-16 lg:px-24 bg-background overflow-hidden">
+            <div className="max-w-xl">
+              <h1 className="text-6xl md:text-7xl lg:text-8xl text-foreground mb-12 leading-relaxed">
+                Create.
+                <br />
+                Think.
+                <br />
+                Innovate.
+              </h1>
 
-            <p className="text-sm md:text-base text-muted-foreground mb-8 leading-relaxed max-w-md">
-              Hi! I'm Nischay Sharma, a Full Stack Developer with 4+ years of
-              experience building AI-powered learning ecosystems, immersive 3D
-              experiences, and scalable web applications.
-            </p>
+              <p className="text-sm md:text-base text-muted-foreground mb-8 leading-relaxed max-w-md">
+                Hi! I'm Nischay Sharma, a Full Stack Developer with 4+ years of
+                experience building AI-powered learning ecosystems, immersive 3D
+                experiences, and scalable web applications.
+              </p>
 
-            <div className="flex gap-4 mb-12">
-              <button
-                onClick={() => handleSocialClick("GitHub")}
-                className="hover-elevate active-elevate-2 p-2 rounded-md"
-                data-testid="button-github"
-                aria-label="GitHub"
+              <div className="flex gap-4 mb-12">
+                <button
+                  onClick={() => handleSocialClick("GitHub")}
+                  className="hover-elevate active-elevate-2 p-2 rounded-md"
+                  data-testid="button-github"
+                  aria-label="GitHub"
+                >
+                  <Github className="w-5 h-5 text-foreground" />
+                </button>
+                <button
+                  onClick={() => handleSocialClick("LinkedIn")}
+                  className="hover-elevate active-elevate-2 p-2 rounded-md"
+                  data-testid="button-linkedin"
+                  aria-label="LinkedIn"
+                >
+                  <Linkedin className="w-5 h-5 text-foreground" />
+                </button>
+                <button
+                  onClick={() => handleSocialClick("Email")}
+                  className="hover-elevate active-elevate-2 p-2 rounded-md"
+                  data-testid="button-email"
+                  aria-label="Email"
+                >
+                  <Mail className="w-5 h-5 text-foreground" />
+                </button>
+                <button
+                  onClick={() => handleSocialClick("Portfolio")}
+                  className="hover-elevate active-elevate-2 p-2 rounded-md"
+                  data-testid="button-portfolio"
+                  aria-label="Portfolio"
+                >
+                  <Globe className="w-5 h-5 text-foreground" />
+                </button>
+              </div>
+
+              <Button
+                variant="outline"
+                onClick={handleResumeClick}
+                className="shadow-lg"
+                data-testid="button-view-resume"
               >
-                <Github className="w-5 h-5 text-foreground" />
-              </button>
-              <button
-                onClick={() => handleSocialClick("LinkedIn")}
-                className="hover-elevate active-elevate-2 p-2 rounded-md"
-                data-testid="button-linkedin"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-5 h-5 text-foreground" />
-              </button>
-              <button
-                onClick={() => handleSocialClick("Email")}
-                className="hover-elevate active-elevate-2 p-2 rounded-md"
-                data-testid="button-email"
-                aria-label="Email"
-              >
-                <Mail className="w-5 h-5 text-foreground" />
-              </button>
-              <button
-                onClick={() => handleSocialClick("Portfolio")}
-                className="hover-elevate active-elevate-2 p-2 rounded-md"
-                data-testid="button-portfolio"
-                aria-label="Portfolio"
-              >
-                <Globe className="w-5 h-5 text-foreground" />
-              </button>
+                View Resume
+              </Button>
             </div>
 
-            <Button
-              variant="outline"
-              onClick={handleResumeClick}
-              className="shadow-lg"
-              data-testid="button-view-resume"
-            >
-              View Resume
-            </Button>
+            {/* Font Switcher */}
+            <div className="absolute bottom-8 left-8">
+              <FontSwitcher />
+            </div>
           </div>
 
-          {/* Font Switcher */}
-          <div className="absolute bottom-8 left-8">
-            <FontSwitcher />
-          </div>
-        </div>
-
-        {/* Right Column - Vertical Scroll Sections with Parallax OR Active Section */}
-        <div className="relative h-full overflow-hidden">
-          {/* Scrollable Sections */}
-          <div 
-            id="right-column" 
-            className={`h-full overflow-y-auto snap-y snap-mandatory transition-all duration-700 ${
-              activeSection ? 'opacity-0 pointer-events-none' : 'opacity-100'
-            }`}
-          >
+          {/* Right Column - Vertical Scroll Sections with Parallax */}
+          <div id="right-column" className="h-full overflow-y-auto snap-y snap-mandatory">
             {sections.map((section, index) => {
               const sectionOffset = index * window.innerHeight;
               const parallaxOffset = (scrollY - sectionOffset) * 0.5;
@@ -181,7 +206,6 @@ export default function Home() {
                   className={`h-screen w-full ${section.bg} cursor-pointer group snap-start snap-always relative overflow-hidden`}
                   data-testid={`section-${section.id}`}
                 >
-                  {/* Parallax Background */}
                   <div
                     className="absolute inset-0 w-full h-[120%] bg-cover bg-center"
                     style={{
@@ -200,27 +224,65 @@ export default function Home() {
               );
             })}
           </div>
+        </div>
 
-          {/* Active Section - Full Page */}
-          {activeSection && activeSectionData && (
-            <div className="absolute inset-0 left-0 right-0 md:left-[-50%] animate-in slide-in-from-right duration-700 bg-[#1a1f2e]">
-              {/* Back Button */}
+        {/* Section Detail View - Split Screen */}
+        {activeSection && activeSectionData && (
+          <div className="absolute inset-0 grid grid-cols-1 md:grid-cols-2 animate-in fade-in duration-700">
+            {/* Left - Section Summary Card */}
+            <div className="bg-background flex flex-col justify-center px-12 md:px-16 lg:px-20 relative">
               <button
                 onClick={handleBack}
-                className="absolute top-8 left-8 flex items-center gap-2 px-4 py-2 bg-white/20 hover:bg-white/30 rounded-md text-white transition-colors z-20"
+                className="absolute top-8 left-8 flex items-center gap-2 text-foreground/70 hover:text-foreground transition-colors"
                 data-testid="button-back"
               >
                 <ArrowLeft className="w-5 h-5" />
-                Back
               </button>
 
-              {/* Section Content - Full Width */}
-              <div className="h-full overflow-y-auto pt-20">
-                {renderSectionContent(activeSection)}
+              <div className="max-w-md">
+                <h1 className="text-5xl md:text-6xl font-light text-foreground mb-4">
+                  {activeSectionData.title === "About Me" ? "About\nNischay" : activeSectionData.title}
+                </h1>
+                <p className="text-lg text-muted-foreground mb-8">Full Stack Developer</p>
+
+                <p className="text-sm text-muted-foreground mb-8 leading-relaxed">
+                  Specializing in AI-integrated learning platforms, 3D web experiences, and scalable enterprise solutions.
+                </p>
+
+                <div className="space-y-4 mb-8 text-sm">
+                  <div className="flex justify-between items-center pb-2 border-b border-border">
+                    <span className="text-muted-foreground">Experience</span>
+                    <span className="text-foreground">4+ Years</span>
+                  </div>
+                  <div className="flex justify-between items-center pb-2 border-b border-border">
+                    <span className="text-muted-foreground">Phone</span>
+                    <span className="text-foreground">+91 8698 86982</span>
+                  </div>
+                  <div className="flex justify-between items-center pb-2 border-b border-border">
+                    <span className="text-muted-foreground">Specialization</span>
+                    <span className="text-foreground">AI + 3D Web</span>
+                  </div>
+                  <div className="flex justify-between items-center pb-2 border-b border-border">
+                    <span className="text-muted-foreground">Location</span>
+                    <span className="text-foreground">Noida, India</span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-4">
+                  <Button variant="default" className="bg-foreground text-background hover:bg-foreground/90">
+                    SHADOWS
+                  </Button>
+                  <span className="text-sm text-muted-foreground">sharmanischay13@gmail.com</span>
+                </div>
               </div>
             </div>
-          )}
-        </div>
+
+            {/* Right - Section Content */}
+            <div className="bg-[#1a1f2e] overflow-y-auto">
+              {renderSectionContent(activeSection)}
+            </div>
+          </div>
+        )}
       </div>
     </>
   );
