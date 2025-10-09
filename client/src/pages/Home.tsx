@@ -2,17 +2,22 @@ import { useEffect, useState } from "react";
 import { Github, Linkedin, Mail, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import heroImage from "@assets/generated_images/Dark_atmospheric_workspace_photo_8909d7e7.png";
+import aboutImage from "@assets/stock_images/professional_contact_1d5a5595.jpg";
+import careerImage from "@assets/stock_images/career_office_profes_ebef5932.jpg";
+import achievementImage from "@assets/stock_images/achievement_trophy_s_458aad06.jpg";
+import skillImage from "@assets/stock_images/technology_coding_pr_27cb5448.jpg";
+import blogImage from "@assets/stock_images/blogging_writing_cre_13f47dae.jpg";
+import projectImage from "@assets/stock_images/projects_collaborati_74b9e3d8.jpg";
 import FontSwitcher from "@/components/FontSwitcher";
 import MouseTrail from "@/components/MouseTrail";
 
 const sections = [
-  { title: "About Me", path: "/about", bg: "bg-[#4B5D7B]" },
-  { title: "Careers", path: "/career", bg: "bg-[#D97642]" },
-  { title: "Achievements", path: "/achievements", bg: "bg-[#8B7AB8]" },
-  { title: "Skill", path: "/skills", bg: "bg-[#7B68AB]" },
-  { title: "Blogs", path: "/blogs", bg: "bg-[#5A8FA3]" },
-  { title: "Projects", path: "/projects", bg: "bg-[#5B9BD5]" },
+  { title: "About Me", path: "/about", bg: "bg-[#4B5D7B]", image: aboutImage },
+  { title: "Careers", path: "/career", bg: "bg-[#D97642]", image: careerImage },
+  { title: "Achievements", path: "/achievements", bg: "bg-[#8B7AB8]", image: achievementImage },
+  { title: "Skill", path: "/skills", bg: "bg-[#7B68AB]", image: skillImage },
+  { title: "Blogs", path: "/blogs", bg: "bg-[#5A8FA3]", image: blogImage },
+  { title: "Projects", path: "/projects", bg: "bg-[#5B9BD5]", image: projectImage },
 ];
 
 export default function Home() {
@@ -127,7 +132,7 @@ export default function Home() {
                 <div
                   className="absolute inset-0 w-full h-[120%] bg-cover bg-center"
                   style={{
-                    backgroundImage: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(${heroImage})`,
+                    backgroundImage: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(${section.image})`,
                     transform: `translateY(${parallaxOffset}px)`,
                   }}
                 />
