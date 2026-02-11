@@ -23,42 +23,42 @@
       "id": "about",
       "title": "About Me",
       "bg": "bg-[#4B5D7B]",
-      "image": "/stock_images/professional_contact_1d5a5595.jpg",
+      "image": "/stock_videos/about.mp4",
       "type": "about"
     },
     {
       "id": "career",
       "title": "Careers",
       "bg": "bg-[#D97642]",
-      "image": "/stock_images/career_office_profes_ebef5932.jpg",
+      "image": "/stock_videos/career.mp4",
       "type": "experience"
     },
     {
       "id": "achievements",
       "title": "Achievements",
       "bg": "bg-[#8B7AB8]",
-      "image": "/stock_images/achievement_trophy_s_458aad06.jpg",
+      "image": "/stock_videos/achievements.mp4",
       "type": "achievements"
     },
     {
       "id": "skills",
       "title": "Skill",
       "bg": "bg-[#7B68AB]",
-      "image": "/stock_images/technology_coding_pr_27cb5448.jpg",
+      "image": "/stock_videos/technologies.mp4",
       "type": "skills"
     },
     {
       "id": "blogs",
       "title": "Blogs",
       "bg": "bg-[#5A8FA3]",
-      "image": "/stock_images/blogging_writing_cre_13f47dae.jpg",
+      "image": "/stock_videos/blogs.mp4",
       "type": "blogs"
     },
     {
       "id": "projects",
       "title": "Projects",
       "bg": "bg-[#5B9BD5]",
-      "image": "/stock_images/projects_collaborati_74b9e3d8.jpg",
+      "image": "/stock_videos/projects.mp4",
       "type": "projects"
     }
   ],
@@ -66,20 +66,12 @@
     {
       "id": 1,
       "title": "Senior Full Stack Developer",
-      "company": "Tech Innovations Inc.",
+      "company": "Edvanta Technologies",
       "period": "2022 - Present",
       "responsibilities": [
         "Led development of AI-powered learning platform serving 50K+ users",
         "Architected microservices infrastructure reducing latency by 40%",
-        "Mentored team of 5 junior developers in modern web technologies"
-      ]
-    },
-    {
-      "id": 2,
-      "title": "Full Stack Developer",
-      "company": "Digital Solutions Co.",
-      "period": "2020 - 2022",
-      "responsibilities": [
+        "Mentored team of 5 junior developers in modern web technologies",
         "Built real-time collaboration tools using WebRTC and Socket.io",
         "Developed 3D product visualization using Three.js and WebGL",
         "Optimized application performance improving load times by 60%"
@@ -88,8 +80,8 @@
     {
       "id": 3,
       "title": "Frontend Developer",
-      "company": "Startup Ventures",
-      "period": "2019 - 2020",
+      "company": "App Avengers",
+      "period": "2020 - 2021",
       "responsibilities": [
         "Created responsive web applications using React and TypeScript",
         "Implemented pixel-perfect UI components from Figma designs",
@@ -101,22 +93,49 @@
     {
       "category": "Frontend",
       "icon": "Code2",
-      "skills": ["React", "TypeScript", "Next.js", "Tailwind CSS", "Three.js", "WebGL"]
+      "skills": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "Tailwind CSS",
+        "Three.js",
+        "WebGL"
+      ]
     },
     {
       "category": "Backend",
       "icon": "Database",
-      "skills": ["Node.js", "Express", "Python", "Django", "PostgreSQL", "MongoDB"]
+      "skills": [
+        "Node.js",
+        "Express",
+        "Python",
+        "Django",
+        "PostgreSQL",
+        "MongoDB"
+      ]
     },
     {
       "category": "Design",
       "icon": "Palette",
-      "skills": ["Figma", "UI/UX", "Responsive Design", "Animation", "Prototyping"]
+      "skills": [
+        "Figma",
+        "UI/UX",
+        "Responsive Design",
+        "Animation",
+        "Prototyping"
+      ]
     },
     {
       "category": "Tools & DevOps",
       "icon": "Wrench",
-      "skills": ["Git", "Docker", "AWS", "CI/CD", "Jest", "WebRTC"]
+      "skills": [
+        "Git",
+        "Docker",
+        "AWS",
+        "CI/CD",
+        "Jest",
+        "WebRTC"
+      ]
     }
   ],
   "projects": [
@@ -124,7 +143,12 @@
       "id": 1,
       "title": "AI Learning Platform",
       "description": "Interactive learning ecosystem with adaptive AI-powered content delivery and real-time progress tracking.",
-      "technologies": ["React", "Node.js", "TensorFlow", "MongoDB"],
+      "technologies": [
+        "React",
+        "Node.js",
+        "TensorFlow",
+        "MongoDB"
+      ],
       "demoUrl": "#",
       "codeUrl": "#"
     },
@@ -132,7 +156,12 @@
       "id": 2,
       "title": "3D Product Visualizer",
       "description": "Immersive 3D product showcase with WebGL rendering and interactive customization features.",
-      "technologies": ["Three.js", "React", "TypeScript", "WebGL"],
+      "technologies": [
+        "Three.js",
+        "React",
+        "TypeScript",
+        "WebGL"
+      ],
       "demoUrl": "#",
       "codeUrl": "#"
     },
@@ -140,7 +169,12 @@
       "id": 3,
       "title": "Real-time Collaboration Tool",
       "description": "Seamless team collaboration platform with live editing, video conferencing, and project management.",
-      "technologies": ["WebRTC", "Socket.io", "React", "Express"],
+      "technologies": [
+        "WebRTC",
+        "Socket.io",
+        "React",
+        "Express"
+      ],
       "demoUrl": "#",
       "codeUrl": "#"
     }

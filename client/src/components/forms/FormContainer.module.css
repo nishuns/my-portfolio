@@ -1,0 +1,13 @@
+.container {
+    width: 100%;
+    max-width: 28rem;
+    /* ~448px */
+    padding: 0 2rem;
+    z-index: 10;
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding: 0 1rem;
+    }
+}

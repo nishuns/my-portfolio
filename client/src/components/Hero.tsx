@@ -1,6 +1,6 @@
 import { Github, Linkedin, Mail, Globe, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroImage from "@assets/generated_images/Dark_atmospheric_workspace_photo_8909d7e7.png";
+import heroImage from "/stock_images/about.png";
 
 export default function Hero() {
   const handleResumeClick = () => {
@@ -74,18 +74,27 @@ export default function Hero() {
             </button>
           </div>
 
-          <div className="relative inline-block">
+          <div className="relative inline-block group">
             <Button
               variant="outline"
               onClick={handleResumeClick}
-              className="shadow-lg"
+              className="shadow-lg hover-elevate"
               data-testid="button-view-resume"
             >
               View Resume
             </Button>
-            <span className="absolute -bottom-8 left-0 text-xs text-muted-foreground">
-              Shadows
-            </span>
+            <button
+              onClick={() => {
+                const isShadows = document.documentElement.classList.contains('font-shadows');
+                const newFont = isShadows ? 'font-inter' : 'font-shadows';
+                document.documentElement.className = newFont;
+                localStorage.setItem("preferred-font", newFont);
+              }}
+              className="absolute -bottom-10 left-0 text-[10px] uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground transition-colors duration-300 flex items-center gap-2 group/shadow"
+            >
+              <div className="w-8 h-[1px] bg-muted-foreground/30 group-hover/shadow:w-12 transition-all duration-300" />
+              SHADOWS
+            </button>
           </div>
         </div>
       </div>
@@ -98,7 +107,7 @@ export default function Hero() {
           className="absolute inset-0 w-full h-full object-cover opacity-60"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#1a1f2e]/80" />
-        
+
         <div className="absolute top-12 right-12 md:top-16 md:right-16">
           <h2 className="font-neon text-4xl md:text-5xl lg:text-7xl font-extrabold text-white/20 tracking-widest leading-tight">
             THINK

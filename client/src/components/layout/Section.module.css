@@ -1,0 +1,64 @@
+.section {
+    height: 100vh;
+    width: 100%;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.backgroundImage {
+    position: absolute;
+    inset: 0;
+    top: -10%;
+    width: 100%;
+    height: 120%;
+    background-size: cover;
+    background-position: center;
+    will-change: transform;
+}
+
+.content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 300;
+    color: white;
+    transition: transform 0.3s ease;
+}
+
+@media (min-width: 768px) {
+    .title {
+        font-size: 3.75rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .title {
+        font-size: 4.5rem;
+    }
+}
+
+.section:hover .title {
+    transform: scale(1.05);
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    opacity: 0.4;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+}
+
+.section:hover .overlay {
+    opacity: 0.5;
+}

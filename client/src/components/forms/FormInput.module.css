@@ -1,0 +1,62 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+.input {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0;
+    padding: 1.5rem 0;
+    font-size: 1.25rem;
+    text-align: center;
+    color: white;
+    transition: border-color 0.3s ease;
+    outline: none;
+}
+
+.input::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.input:focus {
+    border-bottom-color: rgba(255, 255, 255, 0.6);
+}
+
+.input.error {
+    border-bottom-color: rgba(239, 68, 68, 0.8);
+}
+
+.errorMessage {
+    text-align: center;
+    color: rgba(248, 113, 113, 1);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-0.5rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
